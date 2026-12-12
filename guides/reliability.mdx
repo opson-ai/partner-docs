@@ -22,7 +22,7 @@ Keys are scoped to your partner, environment, and operation. `externalReference`
 List responses return `items`, `nextCursor`, and `totalCount`. Pass the returned `nextCursor` as `cursor` until it is `null`. The maximum `limit` is 100. Search results and counts include only referrals you can access.
 
 ```bash cURL
-curl --get https://api.expedite.now/api/partners/v1/incorporations \
+curl --get https://api.opson.ai/api/partners/v1/incorporations \
   --header "Authorization: Bearer $EXPEDITE_ACCESS_TOKEN" \
   --data-urlencode 'limit=25' \
   --data-urlencode "cursor=$NEXT_CURSOR"
@@ -44,4 +44,4 @@ Errors contain `error.code`, `error.message`, and `error.requestId`. Validation 
 | `429`  | Wait at least the `Retry-After` duration            |
 | `5xx`  | Retry with backoff and the original idempotency key |
 
-Keep secrets out of URLs, logs, and support messages. Include the request ID when contacting Expedite.
+Keep secrets out of URLs, logs, and support messages. Include the request ID when contacting Opson.

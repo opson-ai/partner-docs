@@ -1,16 +1,16 @@
 ---
 title: "Partner API"
-description: "Bring incorporation into your product. Expedite handles the formation workflow."
+description: "Bring incorporation into your product. Opson handles the formation workflow."
 ---
 
 Create a referral from your backend. Your customer receives an invitation to
-complete their Delaware C Corporation in Expedite, while your team follows their
+complete their Delaware C Corporation in Opson, while your team follows their
 progress through the API or Partner Console.
 
 <RequestExample>
 
 ```bash cURL wrap
-EXPEDITE_API=https://api.expedite.now/api/partners/v1
+EXPEDITE_API=https://api.opson.ai/api/partners/v1
 INVITATION_KEY=atlas-labs-incorporation-001
 
 curl "$EXPEDITE_API/incorporations" \
@@ -27,7 +27,7 @@ curl "$EXPEDITE_API/incorporations" \
 ```
 
 ```javascript JavaScript wrap
-const response = await fetch("https://api.expedite.now/api/partners/v1/incorporations", {
+const response = await fetch("https://api.opson.ai/api/partners/v1/incorporations", {
 	method: "POST",
 	headers: {
 		Authorization: `Bearer ${process.env.EXPEDITE_ACCESS_TOKEN}`,
@@ -52,7 +52,7 @@ import json
 import os
 from urllib.request import Request, urlopen
 
-request = Request("https://api.expedite.now/api/partners/v1/incorporations", data=json.dumps({
+request = Request("https://api.opson.ai/api/partners/v1/incorporations", data=json.dumps({
     "externalReference": "atlas-labs-001",
     "email": "alex@example.com",
     "givenName": "Alex",
@@ -104,7 +104,7 @@ print(referral["id"])
 		incorporation to your product.
 	</Step>
 	<Step title="Let the founder complete their application">
-		The founder signs in, completes the forms, and signs their documents in Expedite. Your dashboard and API reflect
+		The founder signs in, completes the forms, and signs their documents in Opson. Your dashboard and API reflect
 		the progress they have agreed to share.
 	</Step>
 	<Step title="Act on verified milestones">
@@ -123,6 +123,6 @@ print(referral["id"])
 | Retrieve documents with founder consent | [Progress and documents](/guides/progress-and-documents)     |
 | Recover from retries and failures       | [Retries and errors](/guides/reliability)                    |
 
-Partner access is enabled by Expedite. Once your organization is approved, create
+Partner access is enabled by Opson. Once your organization is approved, create
 API credentials in **Partner Console → Integration**. Use sandbox credentials to
 test the workflow before sending a real invitation.

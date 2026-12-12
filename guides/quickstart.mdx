@@ -12,7 +12,7 @@ Exchange your client credentials for a token. Keep the client secret on your ser
 <CodeGroup>
 
 ```bash cURL
-curl https://api.expedite.now/api/partners/v1/token \
+curl https://api.opson.ai/api/partners/v1/token \
   --header 'Content-Type: application/json' \
   --data '{
     "grant_type": "client_credentials",
@@ -22,7 +22,7 @@ curl https://api.expedite.now/api/partners/v1/token \
 ```
 
 ```javascript JavaScript
-const api = "https://api.expedite.now/api/partners/v1"
+const api = "https://api.opson.ai/api/partners/v1"
 const tokenResponse = await fetch(`${api}/token`, {
 	method: "POST",
 	headers: { "Content-Type": "application/json" },
@@ -41,7 +41,7 @@ import json
 import os
 from urllib.request import Request, urlopen
 
-api = "https://api.expedite.now/api/partners/v1"
+api = "https://api.opson.ai/api/partners/v1"
 request = Request(f"{api}/token", data=json.dumps({
     "grant_type": "client_credentials",
     "client_id": os.environ["EXPEDITE_CLIENT_ID"],
@@ -64,7 +64,7 @@ Create a referral with your own stable customer reference. Use a unique `Idempot
 <CodeGroup>
 
 ```bash cURL
-curl https://api.expedite.now/api/partners/v1/incorporations \
+curl https://api.opson.ai/api/partners/v1/incorporations \
   --header "Authorization: Bearer $EXPEDITE_ACCESS_TOKEN" \
   --header 'Content-Type: application/json' \
   --header 'Idempotency-Key: atlas-labs-incorporation-001' \
@@ -117,7 +117,7 @@ print(referral["id"])
 
 </CodeGroup>
 
-A `201 Created` response returns the referral. Save its `id` alongside your `externalReference`; for cURL, set `REFERRAL_ID` to this ID. In production, Expedite queues the invitation email. The founder follows the invitation, signs in, and completes their incorporation in Expedite. The API does not sign, charge, file, or open a bank account on their behalf.
+A `201 Created` response returns the referral. Save its `id` alongside your `externalReference`; for cURL, set `REFERRAL_ID` to this ID. In production, Opson queues the invitation email. The founder follows the invitation, signs in, and completes their incorporation in Opson. The API does not sign, charge, file, or open a bank account on their behalf.
 
 </Step>
 
@@ -128,7 +128,7 @@ Fetch the referral using the ID from the create response. Before the founder acc
 <CodeGroup>
 
 ```bash cURL
-curl "https://api.expedite.now/api/partners/v1/incorporations/$REFERRAL_ID" \
+curl "https://api.opson.ai/api/partners/v1/incorporations/$REFERRAL_ID" \
   --header "Authorization: Bearer $EXPEDITE_ACCESS_TOKEN"
 ```
 
@@ -162,10 +162,10 @@ print(current["invitation"]["status"], current["progress"])
 
 <Step title="Test the workflow">
 
-Expedite can issue sandbox credentials for development. The client determines the environment; adding a field to the request cannot switch it. With a sandbox referral, advance its state through `INVITED`, `CLAIMED`, `SUBMITTED`, `FILING`, `INCORPORATED`, or `EIN_ISSUED`.
+Opson can issue sandbox credentials for development. The client determines the environment; adding a field to the request cannot switch it. With a sandbox referral, advance its state through `INVITED`, `CLAIMED`, `SUBMITTED`, `FILING`, `INCORPORATED`, or `EIN_ISSUED`.
 
 ```bash cURL
-curl "https://api.expedite.now/api/partners/v1/sandbox/incorporations/$REFERRAL_ID/simulate" \
+curl "https://api.opson.ai/api/partners/v1/sandbox/incorporations/$REFERRAL_ID/simulate" \
   --header "Authorization: Bearer $EXPEDITE_ACCESS_TOKEN" \
   --header 'Content-Type: application/json' \
   --data '{"scenario": "EIN_ISSUED"}'

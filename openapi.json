@@ -1,13 +1,13 @@
 {
 	"servers": [
 		{
-			"url": "https://api.expedite.now/api/partners/v1"
+			"url": "https://api.opson.ai/api/partners/v1"
 		}
 	],
 	"info": {
-		"title": "Expedite Partners API",
+		"title": "Opson Partners API",
 		"version": "1.0.0",
-		"description": "Approved partners invite founders to complete a Delaware C Corporation in Expedite, track incorporation progress, and receive signed updates. Document access requires the founder's separate permission."
+		"description": "Approved partners invite founders to complete a Delaware C Corporation in Opson, track incorporation progress, and receive signed updates. Document access requires the founder's separate permission."
 	},
 	"security": [
 		{
@@ -18,7 +18,7 @@
 		"incorporation.updated": {
 			"post": {
 				"summary": "Incorporation progress updated",
-				"description": "Expedite POSTs to your verified endpoint when referral progress changes, including verified EIN issuance. Fetch GET /incorporations/{referralId} with your API token to read current authorized state. The callback contains no EIN number or document. Delivery is at least once and can arrive out of order; deduplicate by event ID and compare referral versions.",
+				"description": "Opson POSTs to your verified endpoint when referral progress changes, including verified EIN issuance. Fetch GET /incorporations/{referralId} with your API token to read current authorized state. The callback contains no EIN number or document. Delivery is at least once and can arrive out of order; deduplicate by event ID and compare referral versions.",
 				"tags": ["Webhook events"],
 				"security": [],
 				"parameters": [
@@ -79,7 +79,7 @@
 		"endpoint.verification": {
 			"post": {
 				"summary": "Verify your webhook endpoint",
-				"description": "Expedite sends this signed event when you request endpoint verification. Verify the signature and return 2xx to activate delivery. This event has no referral ID and is not an incorporation update.",
+				"description": "Opson sends this signed event when you request endpoint verification. Verify the signature and return 2xx to activate delivery. This event has no referral ID and is not an incorporation update.",
 				"tags": ["Webhook events"],
 				"security": [],
 				"parameters": [
@@ -193,7 +193,7 @@
 				"type": "oauth2",
 				"flows": {
 					"clientCredentials": {
-						"tokenUrl": "https://api.expedite.now/api/partners/v1/token",
+						"tokenUrl": "https://api.opson.ai/api/partners/v1/token",
 						"scopes": {
 							"incorporations:create": "Create incorporation invitations",
 							"incorporations:read": "Read permitted referral progress",
@@ -6188,7 +6188,7 @@
 								"additionalProperties": false
 							},
 							"example": {
-								"url": "https://partners.example.com/webhooks/expedite"
+								"url": "https://partners.example.com/webhooks/incorporations"
 							}
 						}
 					}
@@ -6287,7 +6287,7 @@
 									"endpoint": {
 										"partnerId": "partner_example",
 										"environment": "SANDBOX",
-										"url": "https://partners.example.com/webhooks/expedite",
+										"url": "https://partners.example.com/webhooks/incorporations",
 										"id": "wh_atlas_labs_001",
 										"active": false,
 										"createdAt": "2026-11-09T10:00:00.000Z",
@@ -6766,7 +6766,7 @@
 									{
 										"partnerId": "partner_example",
 										"environment": "SANDBOX",
-										"url": "https://partners.example.com/webhooks/expedite",
+										"url": "https://partners.example.com/webhooks/incorporations",
 										"id": "wh_atlas_labs_001",
 										"active": true,
 										"createdAt": "2026-11-09T10:00:00.000Z",
@@ -7256,7 +7256,7 @@
 								"example": {
 									"partnerId": "partner_example",
 									"environment": "SANDBOX",
-									"url": "https://partners.example.com/webhooks/expedite",
+									"url": "https://partners.example.com/webhooks/incorporations",
 									"id": "wh_atlas_labs_001",
 									"active": true,
 									"createdAt": "2026-11-09T10:00:00.000Z",

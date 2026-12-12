@@ -5,7 +5,9 @@ repository documentation stays under `docs/`; only this directory is published.
 
 The oRPC router and service schemas own the API contract. The backend's
 `public-api.guide.ts` owns the integration guide. Regenerate `openapi.json` and
-`guides/*.mdx` from a backend running this checkout:
+`guides/*.mdx` from a backend running this checkout with `PRODUCT_BRAND=opson`,
+the brand production serves; a backend left on the default brand writes the
+Expedite name and API host and fails the specification test:
 
 ```bash
 node scripts/src/docs/sync-partner-api.mjs http://127.0.0.1:8481
@@ -47,7 +49,7 @@ application source, working-tree files or monorepo history is published. Verify
 that boundary locally with `node --test .github/scripts/partner-docs-export.test.mjs`.
 Custom-domain DNS remains a separate account-owner action.
 
-The native API playground sends requests directly to Expedite (`proxy: false`).
+The native API playground sends requests directly to the partner API (`proxy: false`).
 The partner HTTP handler supports CORS for its bearer-token API without cookie
 credentials. Use sandbox credentials when trying operations; production referral
 creation queues a real founder invitation. Deploy that handler before publishing

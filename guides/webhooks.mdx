@@ -9,15 +9,15 @@ Receive a signed notification when incorporation progress changes. Use the event
 Provide a public HTTPS URL. Registration returns a signing secret once. Store it on your server before continuing.
 
 ```bash cURL
-curl https://api.expedite.now/api/partners/v1/webhook-endpoints \
+curl https://api.opson.ai/api/partners/v1/webhook-endpoints \
   --header "Authorization: Bearer $EXPEDITE_ACCESS_TOKEN" \
   --header 'Content-Type: application/json' \
-  --data '{"url": "https://partners.example.com/webhooks/expedite"}'
+  --data '{"url": "https://partners.example.com/webhooks/incorporations"}'
 ```
 
 ### Verify the connection
 
-Call `POST /webhook-endpoints/{endpointId}/verify`. Expedite sends a signed `endpoint.verification` event. Verify its signature and return a `2xx` response to activate the endpoint. Redirects are not followed; private network destinations are rejected.
+Call `POST /webhook-endpoints/{endpointId}/verify`. Opson sends a signed `endpoint.verification` event. Verify its signature and return a `2xx` response to activate the endpoint. Redirects are not followed; private network destinations are rejected.
 
 ```json Verification event
 {
