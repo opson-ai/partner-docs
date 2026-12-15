@@ -21,7 +21,7 @@
 	"navbar": {
 		"primary": {
 			"type": "button",
-			"label": "Partner Console",
+			"label": "Admin console",
 			"href": "https://app.expedite.now"
 		}
 	},

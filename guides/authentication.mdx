@@ -2,7 +2,7 @@
 title: "Authentication"
 ---
 
-API clients belong to an approved partner organization. Create and manage them in **Partner Console → Integration**. Partner codes identify a referral's source; they never replace authentication.
+API clients belong to an approved partner organization. Create and manage them in **Admin console → Developer**. Partner codes identify a referral's source; they never replace authentication.
 
 ### Get a token
 
@@ -28,7 +28,7 @@ Grant only the operations your integration uses. Requesting a scope cannot grant
 
 ### Console roles and API scopes
 
-The Partner Console uses your organization's roles. Owners and admins have partner permissions. Ordinary members have none by default; custom roles can grant specific partner capabilities.
+The Admin console uses your organization's roles. Owners and admins have partner permissions. Ordinary members have none by default; custom roles can grant specific partner capabilities.
 
 An authorized console user chooses an API client's scopes when creating it and cannot grant permissions they do not hold. Tokens can request fewer scopes, but cannot add permissions. Each operation checks the current partner and client permissions and restricts access to that partner's environment and referrals. Document access also requires the founder's current sharing consent.
 
